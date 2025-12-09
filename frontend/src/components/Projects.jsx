@@ -24,6 +24,16 @@ const projectsData = [
   },
   {
     id: 3,
+    title: "S4PY Dashboard Admin",
+    description: "Plateforme complète de gestion d'entreprise avec système de pointage en temps réel, gestion des congés avec validation multi-niveaux, messagerie instantanée, gestion collaborative des tâches avec priorités, et planning dynamique. Interface adaptative selon les rôles (Admin/Manager/Employee) avec authentification JWT sécurisée.",
+    technologies: ["React", "Spring Boot", "Maven", "PostgreSQL", "JWT", "Spring Security", "Spring Data JPA"],
+    image: "💼",
+    github: "https://github.com/MaxenceFeriau01",
+    isPrivate: false,
+    context: "Projet professionnel"
+  },
+  {
+    id: 4,
     title: "Cuisine Partagée",
     description: "Application mobile de partage de recettes de cuisine. Les utilisateurs peuvent publier, découvrir et sauvegarder des recettes.",
     technologies: ["React Native", "Express", "Node.js", "MongoDB"],
@@ -33,7 +43,7 @@ const projectsData = [
     context: "Projet personnel"
   },
   {
-    id: 4,
+    id: 5,
     title: "MOTORHEAD",
     description: "Site vitrine pour une entreprise automobile. Design moderne et responsive avec présentation des services et véhicules.",
     technologies: ["React", "PHP", "MySQL", "Tailwind CSS"],
@@ -43,7 +53,7 @@ const projectsData = [
     context: "Projet formation"
   },
   {
-    id: 5,
+    id: 6,
     title: "GameZone",
     description: "Site vitrine dédié aux jeux vidéo. Présentation de jeux, actualités et système de notation avec interface dynamique.",
     technologies: ["Angular", "PHP", "MySQL", "Bootstrap"],
@@ -53,7 +63,7 @@ const projectsData = [
     context: "Projet formation"
   },
   {
-    id: 6,
+    id: 7,
     title: "Portfolio",
     description: "Ce portfolio que vous consultez actuellement ! Développé avec React et Node.js, avec un mode terminal interactif PowerShell.",
     technologies: ["React", "Node.js", "Tailwind CSS", "Express"],

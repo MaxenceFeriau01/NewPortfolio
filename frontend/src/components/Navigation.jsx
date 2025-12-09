@@ -67,7 +67,7 @@ function Navigation({ scrollToSection }) {
           {/* Status Badge */}
           <div className="hidden lg:flex items-center gap-3 px-5 py-2.5 rounded-full border border-cyan-500/30 bg-cyan-500/5">
             <div className="w-2 h-2 bg-cyan-400 rounded-full animate-pulse"></div>
-            <span className="text-sm text-gray-300 font-medium">En formation</span>
+            <span className="text-sm text-gray-300 font-medium">Disponible</span>
           </div>
 
           {/* Mobile Menu Button */}

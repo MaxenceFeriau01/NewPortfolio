@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, useMemo } from 'react'
 
 // Structure de données du portfolio
 const portfolioData = {
@@ -282,6 +282,17 @@ function Terminal() {
   const inputRef = useRef(null)
   const terminalRef = useRef(null)
   const bottomRef = useRef(null)
+
+  // Générer les étoiles une seule fois avec useMemo pour éviter l'erreur ESLint
+  const stars = useMemo(() => 
+    Array.from({ length: 50 }, () => ({
+      top: Math.random() * 100,
+      left: Math.random() * 100,
+      delay: Math.random() * 3,
+      opacity: Math.random() * 0.7 + 0.3
+    })),
+    []
+  )
 
   useEffect(() => {
     inputRef.current?.focus()
@@ -622,7 +633,7 @@ Pour en savoir plus : cd About
     }
   }
 
-  // Mode Marion - Page dédiée
+  // Mode Marion - Page dédiée (SANS terminal visible)
   if (marionMode) {
     const marionData = portfolioData.root.children['Marion']
     
@@ -630,15 +641,15 @@ Pour en savoir plus : cd About
       <div className="min-h-screen bg-gradient-to-br from-pink-900 via-purple-900 to-indigo-900 flex flex-col relative overflow-hidden">
         {/* Animated background stars */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          {[...Array(50)].map((_, i) => (
+          {stars.map((star, i) => (
             <div
               key={i}
               className="absolute w-1 h-1 bg-white rounded-full animate-pulse"
               style={{
-                top: `${Math.random() * 100}%`,
-                left: `${Math.random() * 100}%`,
-                animationDelay: `${Math.random() * 3}s`,
-                opacity: Math.random() * 0.7 + 0.3
+                top: `${star.top}%`,
+                left: `${star.left}%`,
+                animationDelay: `${star.delay}s`,
+                opacity: star.opacity
               }}
             />
           ))}

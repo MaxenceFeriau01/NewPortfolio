@@ -162,6 +162,17 @@ INTELLIGENCE ARTIFICIELLE
 ║                    MES PROJETS                             ║
 ╚════════════════════════════════════════════════════════════╝
 
+🚀 S4PY DASHBOARD ADMIN                  [Stage AKKODIS]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Plateforme de gestion d'entreprise complète avec :
+• Gestion des présences en temps réel
+• Système de validation multi-niveaux des congés
+• Messagerie instantanée intégrée
+• Gestion collaborative des tâches
+• Calendrier dynamique et interactif
+• Interface adaptative selon les rôles
+Stack : React • Spring Boot • Maven • PostgreSQL • JWT • Spring Security
+
 🔒 CV DYNAMIQUE                          [Stage AKKODIS]
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 Application de création de CV dynamiques via formulaire
@@ -244,12 +255,17 @@ const initialHistory = [
   { type: 'system', content: '' }
 ]
 
+const SECRET_PASSWORD = 'MAMELLE'
+
 function Terminal() {
   const [history, setHistory] = useState(initialHistory)
   const [currentPath, setCurrentPath] = useState(['MaxenceFeriau'])
   const [input, setInput] = useState('')
   const [commandHistory, setCommandHistory] = useState([])
   const [historyIndex, setHistoryIndex] = useState(-1)
+  const [showSecretPrompt, setShowSecretPrompt] = useState(false)
+  const [secretUnlocked, setSecretUnlocked] = useState(false)
+  const [passwordInput, setPasswordInput] = useState('')
   const inputRef = useRef(null)
   const terminalRef = useRef(null)
   const bottomRef = useRef(null)
@@ -278,6 +294,99 @@ function Terminal() {
 
   const getPrompt = () => {
     return `PS C:\\Portfolio\\${currentPath.join('\\')}>`
+  }
+
+  const handleSecretCommand = () => {
+    setShowSecretPrompt(true)
+    setHistory(prev => [
+      ...prev,
+      { type: 'system', content: '' },
+      { type: 'info', content: '╔════════════════════════════════════════════════════════════╗' },
+      { type: 'info', content: '║         🔒 ZONE SECRÈTE DÉTECTÉE 🔒                       ║' },
+      { type: 'info', content: '╚════════════════════════════════════════════════════════════╝' },
+      { type: 'output', content: '' },
+      { type: 'output', content: 'Accès restreint. Entrez le mot de passe :' },
+      { type: 'system', content: '' }
+    ])
+  }
+
+  const handlePasswordSubmit = () => {
+    if (passwordInput.toUpperCase() === SECRET_PASSWORD) {
+      setSecretUnlocked(true)
+      setShowSecretPrompt(false)
+      const secretMessage = `
+╔════════════════════════════════════════════════════════════╗
+║         🔥 ACCÈS AUTORISÉ — COURBES APPRÉCIÉES 🔥         ║
+╚════════════════════════════════════════════════════════════╝
+
+🌑 MESSAGE POUR MA CHUBBY CACHER 🌑
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Toi,
+
+On ne va pas faire semblant. Je te connais. Et je sais très bien
+que tu es ma chuuby… et que tu aimes ça.
+
+Et honnêtement ? Tu as raison. 😌
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔥 Ce que ta sensualité dégage :
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Tes courbes, généreuses, vraies, vivantes, pas faites pour
+  disparaître, mais pour être remarquées.
+
+  Ce côté chubby assumé, qui donne envie de s'approcher sans se
+  presser, juste pour ressentir.
+
+  Ta façon de bouger, lente quand il faut, provocante sans effort.
+
+  Tu ne cherches pas à séduire tout le monde. Tu laisses faire.
+  Et ça marche beaucoup trop bien. 😏
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Avec toi, la sensualité n'est pas dans ce que tu montres,
+mais dans ce que tu suggères.
+
+Un regard appuyé. Un sourire tranquille. Cette assurance douce
+qui dit "je sais exactement ce que je dégage."
+
+Et moi, je fais semblant de rester sage, alors que je pense
+surtout à quel point tu es dangereusement attirante quand tu
+es juste… toi.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+C'est cette tension confortable, ce désir tranquille, ce jeu
+où personne ne force rien mais où tout est clair.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PS : Les femmes chuuby comme toi n'ont pas besoin de plaire
+     à tout le monde.
+     
+     Juste aux bonnes personnes. Et je crois que j'en fais
+     partie 😌🔥
+
+            Avec un regard qui traîne,
+                    Moi 🖤
+      `
+      setHistory(prev => [
+        ...prev,
+        { type: 'success', content: '✓ Mot de passe accepté...' },
+        { type: 'system', content: '' },
+        { type: 'info', content: secretMessage }
+      ])
+    } else {
+      setHistory(prev => [
+        ...prev,
+        { type: 'error', content: '✗ Mot de passe incorrect. Accès refusé.' },
+        { type: 'system', content: '' }
+      ])
+      setShowSecretPrompt(false)
+    }
+    setPasswordInput('')
   }
 
   const executeCommand = (cmd) => {
@@ -318,6 +427,9 @@ function Terminal() {
         break
       case 'pwd':
         handlePwd()
+        break
+      case 'sarah':
+        handleSecretCommand()
         break
       default:
         setHistory(prev => [...prev, {
@@ -388,6 +500,7 @@ function Terminal() {
 
   const handleClear = () => {
     setHistory([])
+    setSecretUnlocked(false)
   }
 
   const handleHelp = () => {
@@ -481,6 +594,13 @@ Tools      VS Code • IntelliJ • Postman • Claude AI
   }
 
   const handleKeyDown = (e) => {
+    if (showSecretPrompt) {
+      if (e.key === 'Enter') {
+        handlePasswordSubmit()
+      }
+      return
+    }
+
     // Historique des commandes
     if (e.key === 'ArrowUp') {
       e.preventDefault()
@@ -516,6 +636,7 @@ Tools      VS Code • IntelliJ • Postman • Claude AI
       case 'error': return 'text-red-400'
       case 'info': return 'text-cyan-400'
       case 'system': return 'text-teal-400'
+      case 'success': return 'text-green-400'
       default: return 'text-gray-300'
     }
   }
@@ -534,20 +655,36 @@ Tools      VS Code • IntelliJ • Postman • Claude AI
           </div>
         ))}
 
-        {/* Current Input Line */}
-        <div className="flex items-center gap-2">
-          <span className="text-yellow-300">{getPrompt()}</span>
-          <input
-            ref={inputRef}
-            type="text"
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            onKeyDown={handleKeyDown}
-            className="flex-1 bg-transparent outline-none text-white caret-white"
-            autoFocus
-            spellCheck={false}
-          />
-        </div>
+        {/* Current Input Line or Password Prompt */}
+        {showSecretPrompt ? (
+          <div className="flex items-center gap-2">
+            <span className="text-pink-400">🔐 Mot de passe:</span>
+            <input
+              type="password"
+              value={passwordInput}
+              onChange={(e) => setPasswordInput(e.target.value)}
+              onKeyDown={handleKeyDown}
+              className="flex-1 bg-transparent outline-none text-pink-300 caret-pink-300"
+              autoFocus
+              spellCheck={false}
+              placeholder="Entrez le mot de passe..."
+            />
+          </div>
+        ) : (
+          <div className="flex items-center gap-2">
+            <span className="text-yellow-300">{getPrompt()}</span>
+            <input
+              ref={inputRef}
+              type="text"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              onKeyDown={handleKeyDown}
+              className="flex-1 bg-transparent outline-none text-white caret-white"
+              autoFocus
+              spellCheck={false}
+            />
+          </div>
+        )}
         {/* Ref pour auto-scroll */}
         <div ref={bottomRef} />
       </div>
@@ -555,7 +692,7 @@ Tools      VS Code • IntelliJ • Postman • Claude AI
       {/* Bottom Help Bar */}
       <div className="bg-[#001a3d] border-t border-cyan-500/30 px-6 py-2 text-xs text-gray-400 flex justify-between">
         <span>PowerShell Portfolio v2.0 - Maxence Feriau</span>
-        <span>Tapez "Get-Help" pour l'aide • ↑↓ Historique</span>
+        <span>Tapez "Get-Help" pour l'aide • ↑↓ Historique{secretUnlocked && ' • 💝 Sarah a découvert le secret'}</span>
       </div>
     </div>
   )
